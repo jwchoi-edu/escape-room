@@ -28,9 +28,20 @@ function normalizeDigit(value: number) {
 }
 
 function pointerAngle(event: ReactPointerEvent<SVGSVGElement>) {
-  const rect = event.currentTarget.getBoundingClientRect();
-  const x = event.clientX - (rect.left + rect.width / 2);
-  const y = event.clientY - (rect.top + rect.height / 2);
+  const svg = event.currentTarget;
+  const point = svg.createSVGPoint();
+
+  point.x = event.clientX;
+  point.y = event.clientY;
+
+  const matrix = svg.getScreenCTM();
+  if (!matrix) return 0;
+
+  const localPoint = point.matrixTransform(matrix.inverse());
+
+  const x = localPoint.x - 60;
+  const y = localPoint.y - 60;
+
   return (Math.atan2(y, x) * 180) / Math.PI;
 }
 
@@ -65,9 +76,9 @@ function DialWheel({ index, value, disabled, onChange }: DialWheelProps) {
 
     drag.accumulatedAngle += delta;
     drag.lastAngle = nextAngle;
+const steps = Math.round(drag.accumulatedAngle / STEP_DEGREES);
 
-    const steps = Math.round(drag.accumulatedAngle / STEP_DEGREES);
-    onChange(normalizeDigit(drag.startValue + steps));
+onChange(normalizeDigit(drag.startValue - steps));
   }
 
   function stopDragging(event: ReactPointerEvent<SVGSVGElement>) {
@@ -107,35 +118,29 @@ function DialWheel({ index, value, disabled, onChange }: DialWheelProps) {
         <circle cx="60" cy="60" r="56" className="lock-dial-outer" />
         <circle cx="60" cy="60" r="49" className="lock-dial-track" />
         <g
-          className="lock-dial-rotor"
-          style={{ transform: `rotate(${-value * STEP_DEGREES}deg)`, transformOrigin: "60px 60px" }}
-        >
-          {Array.from({ length: DIGIT_COUNT }, (_, digit) => {
-            const angle = ((digit * STEP_DEGREES - 90) * Math.PI) / 180;
-            const x = 60 + Math.cos(angle) * 39;
-            const y = 60 + Math.sin(angle) * 39;
+  className="lock-dial-rotor"
+  transform={`rotate(${-value * STEP_DEGREES} 60 60)`}
+>
+          {Array.from({ length: 10 }, (_, digit) => {
+  const angle = digit * 36 - 90;
+  const radians = (angle * Math.PI) / 180;
+  const x = 60 + Math.cos(radians) * 39;
+  const y = 60 + Math.sin(radians) * 39;
 
-            return (
-              <g key={digit}>
-                <line
-                  x1={60 + Math.cos(angle) * 46}
-                  y1={60 + Math.sin(angle) * 46}
-                  x2={60 + Math.cos(angle) * 50}
-                  y2={60 + Math.sin(angle) * 50}
-                  className="lock-dial-tick"
-                />
-                <text
-                  x={x}
-                  y={y}
-                  className={`lock-dial-number ${digit === value ? "is-selected" : ""}`}
-                  dominantBaseline="central"
-                  textAnchor="middle"
-                >
-                  {digit}
-                </text>
-              </g>
-            );
-          })}
+  return (
+    <text
+      key={digit}
+      x={x}
+      y={y}
+      className={`lock-dial-number ${digit === value ? "is-selected" : ""}`}
+      textAnchor="middle"
+      dominantBaseline="middle"
+      transform={`rotate(${value * 36} ${x} ${y})`}
+    >
+      {digit}
+    </text>
+  );
+})}
         </g>
         <path d="M 52 5 L 68 5 L 60 17 Z" className="lock-dial-pointer" />
         <circle cx="60" cy="60" r="12" className="lock-dial-hub" />
