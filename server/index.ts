@@ -68,6 +68,7 @@ db.exec(`
     singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
     current_puzzle_id TEXT NOT NULL,
     started_at TEXT NOT NULL,
+    current_puzzle_started_at TEXT,
     completed INTEGER NOT NULL DEFAULT 0,
     updated_at TEXT NOT NULL
   );
@@ -88,32 +89,53 @@ db.exec(`
 // 실행 중에는 SQLite를 사용해 브라우저 재접속/새로고침을 지원하지만,
 // 서버 프로세스가 재시작되면 이전 제출 내역과 진행 상태는 모두 폐기합니다.
 const startedAt = new Date().toISOString();
+
 db.prepare("DELETE FROM submissions").run();
+
 db.prepare(`
-  INSERT INTO game_state (singleton, current_puzzle_id, started_at, completed, updated_at)
-  VALUES (1, ?, ?, 0, ?)
+  INSERT INTO game_state (
+    singleton,
+    current_puzzle_id,
+    started_at,
+    current_puzzle_started_at,
+    completed,
+    updated_at
+  )
+  VALUES (1, ?, ?, ?, 0, ?)
+
   ON CONFLICT(singleton) DO UPDATE SET
     current_puzzle_id = excluded.current_puzzle_id,
     started_at = excluded.started_at,
+    current_puzzle_started_at = excluded.current_puzzle_started_at,
     completed = 0,
     updated_at = excluded.updated_at
-`).run(initialPuzzles[0].id, startedAt, startedAt);
+`).run(
+  initialPuzzles[0].id,
+  startedAt,
+  startedAt,
+  startedAt
+);
 
 function readGameState(): GameState {
-  const row = db.prepare("SELECT * FROM game_state WHERE singleton = 1").get() as {
+  const row = db.prepare(
+    "SELECT * FROM game_state WHERE singleton = 1"
+  ).get() as {
     current_puzzle_id: string;
     started_at: string;
+    current_puzzle_started_at: string | null;
     completed: number;
     updated_at: string;
   };
+
   return {
     currentPuzzleId: row.current_puzzle_id,
     startedAt: row.started_at,
+    currentPuzzleStartedAt:
+      row.current_puzzle_started_at ?? row.started_at,
     completed: row.completed === 1,
     updatedAt: row.updated_at,
   };
 }
-
 function parseSubmission(row: {
   id: string;
   puzzle_id: string;
@@ -249,10 +271,20 @@ io.on("connection", (socket) => {
     const resetAt = new Date().toISOString();
     db.prepare("DELETE FROM submissions").run();
     db.prepare(`
-      UPDATE game_state
-      SET current_puzzle_id = ?, started_at = ?, completed = 0, updated_at = ?
-      WHERE singleton = 1
-    `).run(availablePuzzles[0].id, resetAt, resetAt);
+  UPDATE game_state
+  SET
+    current_puzzle_id = ?,
+    started_at = ?,
+    current_puzzle_started_at = ?,
+    completed = 0,
+    updated_at = ?
+  WHERE singleton = 1
+`).run(
+  availablePuzzles[0].id,
+  resetAt,
+  resetAt,
+  resetAt
+);
 
     io.to("admins").emit("submission:list", []);
     io.emit("game:state", readGameState());
@@ -315,12 +347,19 @@ io.on("connection", (socket) => {
       closePending.run(judgedAt, game.currentPuzzleId);
 
       if (nextPuzzle) {
-        db.prepare(`
-          UPDATE game_state
-          SET current_puzzle_id = ?, updated_at = ?
-          WHERE singleton = 1
-        `).run(nextPuzzle.id, judgedAt);
-      } else {
+  db.prepare(`
+    UPDATE game_state
+    SET
+      current_puzzle_id = ?,
+      current_puzzle_started_at = ?,
+      updated_at = ?
+    WHERE singleton = 1
+  `).run(
+    nextPuzzle.id,
+    judgedAt,
+    judgedAt
+  );
+}else {
         // 마지막 문제에서는 참가자 화면을 그대로 두고 서버 상태만 완료로 기록합니다.
         db.prepare(`
           UPDATE game_state SET completed = 1, updated_at = ?

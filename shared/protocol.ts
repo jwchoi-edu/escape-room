@@ -20,6 +20,7 @@ export interface GameState {
   currentPuzzleId: string;
   startedAt: string;
   completed: boolean;
+  currentPuzzleStartedAt: string;
   updatedAt: string;
 }
 

@@ -64,8 +64,10 @@ export default function PlayerPage() {
         <div className="header-right">
           <span className={`connection-dot ${connected ? "is-connected" : ""}`} />
           <span className="connection-label">{connected ? "연결됨" : "연결 중"}</span>
-          <Stopwatch startedAt={gameState?.startedAt ?? null} />
-        </div>
+<Stopwatch
+  startedAt={gameState?.currentPuzzleStartedAt ?? null}
+  label="문제 시간"
+/>        </div>
       </header>
 
       <div className="player-content">

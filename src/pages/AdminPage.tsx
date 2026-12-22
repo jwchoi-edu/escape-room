@@ -154,8 +154,17 @@ export default function AdminPage() {
           <div className="current-puzzle-id">{gameState?.currentPuzzleId ?? "—"}</div>
         </div>
         <div className="overview-side">
-          <Stopwatch startedAt={gameState?.startedAt ?? null} />
-          <div className="stat-box">
+<div className="overview-timers">
+  <Stopwatch
+    startedAt={gameState?.startedAt ?? null}
+    label="전체 시간"
+  />
+
+  <Stopwatch
+    startedAt={gameState?.currentPuzzleStartedAt ?? null}
+    label="문제 시간"
+  />
+</div>          <div className="stat-box">
             <span className="stat-number">{pendingCount}</span>
             <span className="stat-label">판정 대기</span>
           </div>
