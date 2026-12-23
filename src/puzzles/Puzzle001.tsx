@@ -1,44 +1,72 @@
+
 import { useState, type FormEvent } from "react";
 import type { PuzzleProps } from "./types";
+import "./Puzzle001.css";
 
-/** 관리자 화면에 표시되는 문제 제목입니다. */
-export const puzzleTitle = "1번 문제";
+export const puzzleTitle = "1번 문제 | 정답: B / D";
 
-/** 문제 001 전용 화면. 다른 문제는 별도 파일로 자유롭게 구현합니다. */
-export default function Puzzle001({ onSubmit, isSending, canSubmit }: PuzzleProps) {
+export default function Puzzle001({
+  onSubmit,
+  isSending,
+  canSubmit,
+}: PuzzleProps) {
   const [answer, setAnswer] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
     const text = answer.trim();
     if (!text || !canSubmit || isSending) return;
 
-    // 서버로 전달되는 정답은 텍스트를 포함한 JSON입니다.
     onSubmit({ text });
   }
 
   return (
-    <section className="puzzle-card">
-      <h1 className="puzzle-title">1 + 1은?</h1>
-      <form className="answer-form" onSubmit={handleSubmit}>
-        <label className="sr-only" htmlFor="answer-input">정답</label>
+    <section className="puzzle001">
+      <div className="puzzle001-header">
+        <h1 className="puzzle001-title">선물의 목적지를 찾아라</h1>
+      </div>
+
+      <div className="puzzle001-description">
+        <p>
+          착한 아이들에게 선물을 주려면 집을 헷갈려선 안 된다.
+          기억력이 나쁜 산타는 루돌프의 두 눈에 다음 목적지를
+          담아두곤 했다.
+        </p>
+
+        <p>
+          그런데 이상하다. 누군가 루돌프의 두 눈을 단단히
+          가려놓았다.
+        </p>
+
+        <p className="puzzle001-question">
+          가려진 눈 속에 비친 오늘 밤 산타가 방문할 두 집은 어디인가?
+        </p>
+      </div>
+
+      <form className="puzzle001-form" onSubmit={handleSubmit}>
+        <label htmlFor="puzzle001-answer">
+          정답 입력
+        </label>
+
         <input
-          id="answer-input"
-          className="answer-input"
+          id="puzzle001-answer"
           type="text"
-          inputMode="text"
+          placeholder="두 집의 위치를 입력하세요."
           autoComplete="off"
-          placeholder="정답 입력"
           value={answer}
           onChange={(event) => setAnswer(event.target.value)}
           disabled={!canSubmit || isSending}
         />
+
+        <span className="puzzle001-hint">형식 무관</span>
+
         <button
-          className="primary-button"
+          className="puzzle001-submit"
           type="submit"
           disabled={!answer.trim() || !canSubmit || isSending}
         >
-          {isSending ? "전송 중…" : "전송하기"}
+          {isSending ? "전송 중..." : "정답 제출하기"}
         </button>
       </form>
     </section>

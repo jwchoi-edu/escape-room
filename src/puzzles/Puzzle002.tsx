@@ -1,44 +1,57 @@
+
 import { useState, type FormEvent } from "react";
 import type { PuzzleProps } from "./types";
+import "./Puzzle002.css";
 
-/** 관리자 화면에 표시되는 문제 제목입니다. */
-export const puzzleTitle = "2번 문제";
+export const puzzleTitle = "2번 문제 | 정답: 911 / 1929";
 
-/** 문제 001 전용 화면. 다른 문제는 별도 파일로 자유롭게 구현합니다. */
-export default function Puzzle002({ onSubmit, isSending, canSubmit }: PuzzleProps) {
+export default function Puzzle002({
+  onSubmit,
+  isSending,
+  canSubmit,
+}: PuzzleProps) {
   const [answer, setAnswer] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
     const text = answer.trim();
     if (!text || !canSubmit || isSending) return;
 
-    // 서버로 전달되는 정답은 텍스트를 포함한 JSON입니다.
-    onSubmit({ text: text });
+    onSubmit({ text });
   }
 
   return (
-    <section className="puzzle-card">
-      <h1 className="puzzle-title">asdasdf?</h1>
-      <form className="answer-form" onSubmit={handleSubmit}>
-        <label className="sr-only" htmlFor="answer-input">정답</label>
+    <section className="puzzle002">
+      <div className="puzzle002-header">
+        <h1 className="puzzle002-title">
+          두 자물쇠의 비밀번호는 각각 무엇이었나요?
+        </h1>
+      </div>
+
+      <form className="puzzle002-form" onSubmit={handleSubmit}>
+        <label htmlFor="puzzle002-answer">
+          정답 입력
+        </label>
+
         <input
-          id="answer-input"
-          className="answer-input"
+          id="puzzle002-answer"
           type="text"
-          inputMode="text"
+          placeholder="두 자물쇠의 비밀번호를 입력하세요."
           autoComplete="off"
-          placeholder="정답 입력"
           value={answer}
           onChange={(event) => setAnswer(event.target.value)}
           disabled={!canSubmit || isSending}
         />
+
+        <span className="puzzle002-hint">형식 무관</span>
+
         <button
-          className="primary-button"
+          className="puzzle002-submit"
           type="submit"
           disabled={!answer.trim() || !canSubmit || isSending}
         >
-          {isSending ? "전송 중…" : "전송하기"}
+          {isSending ? "전송 중..." : "정답 제출하기"}
         </button>
       </form>
     </section>

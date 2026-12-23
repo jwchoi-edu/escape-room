@@ -67,7 +67,8 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 }
 .puzzle-card { width: min(100%, 460px); }
 .puzzle-eyebrow { color: #737373; font-size: 12px; letter-spacing: .08em; margin-bottom: 14px; }
-.puzzle-title { margin: 0 0 30px; font-size: clamp(28px, 5vw, 40px); font-weight: 650; letter-spacing: -.04em; line-height: 1.25; }
+.puzzle-title { margin: 0 0 30px; font-size: clamp(28px, 5vw, 40px); font-weight: 650; letter-spacing: -.04em; line-height: 1.25; white-space: nowrap; }
+.puzzle-subtitle { font-weight: 400; font-size: 14px; line-height: 1.5; }
 .answer-form { display: flex; flex-direction: column; gap: 10px; }
 .answer-input {
   width: 100%;

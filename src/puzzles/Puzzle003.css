@@ -1,139 +1,98 @@
-/* Puzzle 003: draggable combination padlock */
-.puzzle-lock-card {
-  width: min(100%, 520px);
-  text-align: center;
+
+.puzzle003 {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  color: #202020;
 }
-.lock-instructions {
-  margin: -12px 0 20px;
-  color: #737373;
-  font-size: 13px;
-  line-height: 1.6;
+
+.puzzle003-header {
+  margin-bottom: 32px;
 }
-.combination-lock {
-  position: relative;
-  width: min(100%, 420px);
-  margin: 0 auto 22px;
-  padding-top: 58px;
+
+.puzzle003-title {
+  margin: 0;
+  font-size: clamp(27px, 5vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.5;
+  word-break: keep-all;
 }
-.lock-shackle {
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  left: 50%;
-  width: 166px;
-  height: 116px;
-  transform: translateX(-50%);
-  border: 13px solid #858585;
-  border-bottom: 0;
-  border-radius: 92px 92px 0 0;
-  box-shadow: inset 3px 0 0 rgb(255 255 255 / 55%), 3px 0 0 rgb(0 0 0 / 8%);
-}
-.lock-body {
-  position: relative;
-  z-index: 1;
-  padding: 17px 16px 13px;
-  overflow: hidden;
-  border: 1px solid #a3a3a3;
-  border-radius: 17px;
-  background: linear-gradient(145deg, #eeeeee 0%, #d5d5d5 58%, #c7c7c7 100%);
-  box-shadow: 0 12px 25px rgb(0 0 0 / 12%), inset 0 2px 1px rgb(255 255 255 / 85%), inset 0 -3px 7px rgb(0 0 0 / 8%);
-}
-.lock-brand {
-  margin-bottom: 13px;
-  color: #555;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .2em;
-}
-.lock-dials {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-  align-items: start;
-}
-.lock-dial-column {
+
+.puzzle003-form {
   display: flex;
-  min-width: 0;
   flex-direction: column;
-  align-items: center;
-  gap: 5px;
+  gap: 9px;
 }
-.lock-dial-label {
-  color: #666;
-  font-size: 10px;
+
+.puzzle003-form label {
+  color: #333;
+  font-size: 13px;
   font-weight: 650;
 }
-.lock-dial {
-  display: block;
-  width: min(100%, 108px);
-  height: auto;
-  overflow: visible;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  outline: none;
-}
-.lock-dial:active { cursor: grabbing; }
-.lock-dial:focus-visible { filter: drop-shadow(0 0 3px rgb(0 0 0 / 40%)); }
-.lock-dial.is-disabled { cursor: not-allowed; opacity: .55; }
-.lock-dial-outer { fill: #b9b9b9; stroke: #666; stroke-width: 2.5; }
-.lock-dial-track { fill: #e9e9e9; stroke: #9b9b9b; stroke-width: 1.5; }
-.lock-dial-tick { stroke: #777; stroke-width: 1.5; stroke-linecap: round; }
-.lock-dial-number { fill: #4b4b4b; font-size: 11px; font-weight: 600; }
-.lock-dial-number.is-selected { fill: #111; font-size: 13px; font-weight: 850; }
-.lock-dial-pointer { fill: #292929; stroke: #f4f4f4; stroke-width: .8; }
-.lock-dial-hub { fill: #bdbdbd; stroke: #777; stroke-width: 1.5; }
-.lock-dial-hub-center { fill: #666; }
-.lock-dial-controls {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-}
-.lock-dial-controls button {
-  width: 29px;
-  height: 25px;
-  padding: 0;
-  border: 1px solid #aaa;
-  border-radius: 5px;
-  background: #eeeeee;
-  color: #333;
-  font-size: 17px;
-  line-height: 1;
-}
-.lock-dial-controls button:hover:not(:disabled) { background: #fff; }
-.lock-readout {
-  display: flex;
-  justify-content: center;
-  gap: 7px;
-  margin: 14px auto 0;
-}
-.lock-readout-digit {
-  display: grid;
-  width: 30px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid #777;
-  border-radius: 4px;
-  background: #303030;
-  box-shadow: inset 0 1px 4px rgb(0 0 0 / 45%);
-  color: #fff;
-  font-size: 19px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.lock-bottom-mark {
-  margin-top: 12px;
-  color: #777;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: .22em;
-}
-.lock-submit-button { width: 100%; }
 
-@media (max-width: 420px) {
-  .lock-body { padding: 15px 9px 12px; }
-  .lock-dials { gap: 1px; }
-  .lock-dial { width: min(100%, 94px); }
-  .lock-dial-controls { gap: 5px; }
-  .lock-dial-controls button { width: 27px; }
+.puzzle003-form input {
+  width: 100%;
+  height: 50px;
+  padding: 0 15px;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #202020;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.15s;
+}
+
+.puzzle003-form input::placeholder {
+  color: #aaa;
+}
+
+.puzzle003-form input:focus {
+  border-color: #555;
+}
+
+.puzzle003-form input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.puzzle003-hint {
+  color: #999;
+  font-size: 11px;
+  margin-top: -3px;
+}
+
+.puzzle003-submit {
+  width: 100%;
+  height: 50px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #202020;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.puzzle003-submit:hover:not(:disabled) {
+  background: #444;
+}
+
+.puzzle003-submit:disabled {
+  background: #999;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .puzzle003-header {
+    margin-bottom: 26px;
+  }
+
+  .puzzle003-title {
+    font-size: 27px;
+  }
 }

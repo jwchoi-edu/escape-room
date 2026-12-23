@@ -1,0 +1,135 @@
+
+.puzzle001 {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  color: #202020;
+}
+
+.puzzle001-header {
+  margin-bottom: 28px;
+}
+
+.puzzle001-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #888;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.puzzle001-title {
+  margin: 0;
+  font-size: clamp(27px, 5vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+
+.puzzle001-description {
+  padding: 22px;
+  margin-bottom: 32px;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.puzzle001-description p {
+  margin: 0 0 14px;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.puzzle001-description p:last-child {
+  margin-bottom: 0;
+}
+
+.puzzle001-description .puzzle001-question {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e5e5;
+  color: #202020;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.puzzle001-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.puzzle001-form label {
+  color: #333;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.puzzle001-form input {
+  width: 100%;
+  height: 50px;
+  padding: 0 15px;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #202020;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.15s;
+}
+
+.puzzle001-form input::placeholder {
+  color: #aaa;
+}
+
+.puzzle001-form input:focus {
+  border-color: #555;
+}
+
+.puzzle001-form input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.puzzle001-hint {
+  color: #999;
+  font-size: 11px;
+  margin-top: -3px;
+}
+
+.puzzle001-submit {
+  width: 100%;
+  height: 50px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #202020;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.puzzle001-submit:hover:not(:disabled) {
+  background: #444;
+}
+
+.puzzle001-submit:disabled {
+  background: #999;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .puzzle001-description {
+    padding: 18px;
+  }
+
+  .puzzle001-description p {
+    font-size: 13px;
+  }
+}
